@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harry Porter English Learning (Primary 4)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>🪄 Harry Porter English Adventure</h1>
+      <p>Learn words, sentences, and grammar from magical story moments!</p>
+      <div class="hero-meta">
+        <span>Level: Primary 4</span>
+        <span id="streak">Daily Stars: 0 ⭐</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card tabs-card">
+        <div class="tabs" role="tablist" aria-label="Learning sections">
+          <button class="tab active" data-tab="words" role="tab">Words</button>
+          <button class="tab" data-tab="sentences" role="tab">Sentences</button>
+          <button class="tab" data-tab="grammar" role="tab">Grammar</button>
+          <button class="tab" data-tab="quiz" role="tab">Quick Quiz</button>
+        </div>
+      </section>
+
+      <section class="card panel active" id="words">
+        <h2>Spellbook Vocabulary</h2>
+        <p>Click each word card to hear a simple meaning and example.</p>
+        <div id="word-grid" class="grid"></div>
+      </section>
+
+      <section class="card panel" id="sentences">
+        <h2>Sentence Builder</h2>
+        <p>Arrange words to build a clear sentence like a young wizard writer.</p>
+        <div id="word-bank" class="chip-wrap"></div>
+        <div id="sentence-line" class="sentence-line">Tap words in order here...</div>
+        <div class="actions">
+          <button id="check-sentence">Check Sentence</button>
+          <button id="reset-sentence" class="ghost">Reset</button>
+        </div>
+        <p id="sentence-feedback" class="feedback"></p>
+      </section>
+
+      <section class="card panel" id="grammar">
+        <h2>Grammar Tower</h2>
+        <p>Choose the correct answer to complete each sentence.</p>
+        <div id="grammar-questions"></div>
+      </section>
+
+      <section class="card panel" id="quiz">
+        <h2>Quick Quiz Challenge</h2>
+        <p>Answer 5 short questions and collect stars!</p>
+        <div id="quiz-area"></div>
+        <div class="actions">
+          <button id="start-quiz">Start Quiz</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made for young learners who love stories and magic. ✨</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
