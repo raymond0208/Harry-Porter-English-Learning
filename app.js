@@ -1,79 +1,44 @@
-const STORAGE_KEY = "hp_primary4_language_store_v1";
+const words = [
+  { word: "brave", meaning: "Ready to face danger", example: "Harry is brave when he protects his friends." },
+  { word: "whisper", meaning: "Speak very softly", example: "Hermione whispers the plan in the library." },
+  { word: "ancient", meaning: "Very old", example: "The castle has ancient doors and stairs." },
+  { word: "spark", meaning: "A tiny flash of light", example: "A spark jumps from the wand." },
+  { word: "discover", meaning: "Find something new", example: "They discover a hidden room." },
+  { word: "careful", meaning: "Thinking before acting", example: "Ron is careful near magical creatures." },
+];
 
-const seededLanguageStore = {
-  meta: {
-    source: "Original educational content inspired by Harry Potter themes/characters",
-    level: "Primary 4",
-    version: 1,
-  },
-  vocabulary: [
-    { word: "brave", meaning: "Ready to face danger", example: "Harry is brave when he protects his friends." },
-    { word: "whisper", meaning: "Speak very softly", example: "Hermione whispers the plan in the library." },
-    { word: "ancient", meaning: "Very old", example: "The castle has ancient doors and stairs." },
-    { word: "spark", meaning: "A tiny flash of light", example: "A spark jumps from the wand." },
-    { word: "discover", meaning: "Find something new", example: "They discover a hidden room." },
-    { word: "careful", meaning: "Thinking before acting", example: "Ron is careful near magical creatures." },
-  ],
-  sentenceBuilder: {
-    target: "Hermione reads a magical book in the library",
-  },
-  grammar: [
-    { q: "Harry ___ to school by train.", choices: ["go", "goes", "going"], answer: "goes" },
-    { q: "The owls ___ flying at night.", choices: ["is", "are", "am"], answer: "are" },
-    { q: "We ___ our homework before dinner.", choices: ["finish", "finishes", "finisheds"], answer: "finish" },
-  ],
-  quiz: [
-    { q: "Choose the correct word: very old", options: ["ancient", "spark", "whisper"], answer: "ancient" },
-    { q: "Which sentence is correct?", options: ["Ron go to class.", "Ron goes to class.", "Ron going to class."], answer: "Ron goes to class." },
-    { q: "Pick the verb: Hermione ___ quickly.", options: ["read", "reads", "reading"], answer: "reads" },
-    { q: "What is a synonym for brave?", options: ["afraid", "courageous", "silent"], answer: "courageous" },
-    { q: "Choose punctuation: What a magical day___", options: ["?", ".", "!"], answer: "!" },
-  ],
-};
-
-function loadLanguageStore() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
-  } catch (_) {
-    // fallback to seeded data
-  }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(seededLanguageStore));
-  return seededLanguageStore;
-}
-
-function saveLanguageStore(store) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-}
-
-const languageStore = loadLanguageStore();
-const words = languageStore.vocabulary;
-const sentenceTarget = languageStore.sentenceBuilder.target;
+const sentenceTarget = "Hermione reads a magical book in the library";
 const sentencePool = sentenceTarget.split(" ");
-const grammar = languageStore.grammar;
-const quizBank = languageStore.quiz;
+
+const grammar = [
+  { q: "Harry ___ to school by train.", choices: ["go", "goes", "going"], answer: "goes" },
+  { q: "The owls ___ flying at night.", choices: ["is", "are", "am"], answer: "are" },
+  { q: "We ___ our homework before dinner.", choices: ["finish", "finishes", "finisheds"], answer: "finish" },
+];
+
+const quizBank = [
+  { q: "Choose the correct word: very old", options: ["ancient", "spark", "whisper"], answer: "ancient" },
+  { q: "Which sentence is correct?", options: ["Ron go to class.", "Ron goes to class.", "Ron going to class."], answer: "Ron goes to class." },
+  { q: "Pick the verb: Hermione ___ quickly.", options: ["read", "reads", "reading"], answer: "reads" },
+  { q: "What is a synonym for brave?", options: ["afraid", "courageous", "silent"], answer: "courageous" },
+  { q: "Choose punctuation: What a magical day___", options: ["?", ".", "!"], answer: "!" },
+];
 
 let builtSentence = [];
 let stars = Number(localStorage.getItem("hp_stars") || 0);
 const streakEl = document.getElementById("streak");
 const sentenceLine = document.getElementById("sentence-line");
 const feedbackEl = document.getElementById("sentence-feedback");
-const sourceBadge = document.getElementById("source-badge");
-sourceBadge.textContent = `Content: ${languageStore.meta.level} • v${languageStore.meta.version}`;
 
 function renderWords() {
   const grid = document.getElementById("word-grid");
-  grid.innerHTML = words
-    .map(
-      ({ word, meaning, example }) => `
+  grid.innerHTML = words.map(({ word, meaning, example }) => `
     <article class="word-card" tabindex="0" aria-label="${word}">
       <h3>${word}</h3>
       <p><strong>Meaning:</strong> ${meaning}</p>
       <p><strong>Example:</strong> ${example}</p>
     </article>
-  `,
-    )
-    .join("");
+  `).join("");
 }
 
 function renderSentenceBuilder() {
@@ -189,5 +154,4 @@ renderGrammar();
 wireTabs();
 wireSentenceActions();
 setStars(stars);
-saveLanguageStore(languageStore);
 document.getElementById("start-quiz").addEventListener("click", startQuiz);

@@ -107,5 +107,3 @@ button.ghost { background: #d9defe; color: #253087; }
 .question button.wrong { background: #fee2e2; color: #991b1b; }
 
 footer { text-align: center; padding: 1rem; font-size: 0.95rem; }
-
-.source-note { max-width: 900px; margin: 0.5rem auto 0; color: #4b5563; font-size: 0.88rem; }
